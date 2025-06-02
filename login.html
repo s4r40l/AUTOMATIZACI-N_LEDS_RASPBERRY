@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Defineix l'idioma de la pàgina com a espanyol -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificació UTF-8 per suportar caràcters especials -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Permet compatibilitat amb Internet Explorer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fa que la pàgina sigui responsiva en dispositius mòbils -->
+
+    <title>Login</title> <!-- Títol de la pàgina -->
+
+    <!-- Enllaç al arxiu d'estils CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="body_centrat">
+    <h1>Login</h1>
+
+    <!-- Contenidor per a la imatge del logotip -->
+    <div class="contenedor">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    </div>
+
+    <br><br>
+
+    <!-- Mostra els missatges flash enviats des del servidor -->
+    {% with messages = get_flashed_messages() %}  <!--Missatges = Missatges rebuts-->
+    {% if messages %}		<!--Si hi ha missatges-->
+        {% for message in messages %} 	<!--Per cada missatge rebut-->
+            <p>{{ message }}</p>	<!--Crea un paragraf amb aquell missatge-->
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Formulari per entrar el nom d'usuari i la contrasenya -->
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <br>
+        <button class="boton" type="submit">Login</button>
+    </form>
+
+    <br>
+
+    <!-- Peu de pàgina amb informació de contacte -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 GreenCode - Tots els drets reservats</p>
+            <p>Contacte: green.code.2025@gmail.com</p>
+            <p>Telèfon: 555-555-555</p>
+        </div>
+    </footer>
+
+    <!-- Botó per tornar a la pàgina principal -->
+    <div class="contenedor">
+        <a href="/" id="boton_pagina_principal">Pàgina principal</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- Defineix l'idioma de la pàgina com a anglès -->
+<head>
+  <meta charset="UTF-8"> <!-- Codificació UTF-8 per suportar caràcters especials -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Permet compatibilitat amb Internet Explorer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fa que la pàgina sigui responsiva en dispositius mòbils -->
+
+  <title>Control de Leds</title> <!-- Títol de la pàgina -->
+
+  <!-- Enllaç al arxiu d'estils CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+  <!-- Importació de la font Poppins des de Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body id="body_centrat">
+  <h1>Control dels Leds</h1>
+
+  <!-- Contenidor per als controls dels LEDs -->
+  <div id="led-controls">
+    <table> <!-- Creació d'una taula per mostrar els LEDs i els seus estats -->
+      <tr>
+        {% for led_name, led_data in leds.items() %}
+          <td>
+            <h3>{{ led_name|capitalize }}</h3> <!-- Mostra el nom del LED amb majúscules -->
+            <label class="switch">
+              <input type="checkbox" class="toggle-switch" data-led="{{ led_name }}" {% if led_data.state %}checked{% endif %}>
+              <span class="slider round"></span>
+            </label>
+            <p id="{{ led_name }}-status">
+              {{ led_name|capitalize }} està actualment: <strong>{% if led_data.state %}ON{% else %}OFF{% endif %}</strong>
+            </p>
+          </td>
+          {% if loop.index % 2 == 0 %}
+      </tr>
+      <tr> <!-- Canvia de fila cada dos LEDs -->
+          {% endif %}
+        {% endfor %}
+      </tr>
+      <tr>
+        <td style="text-align: center; padding-top: 20px;">
+          <h3>Apaga-ho tot</h3>
+          <label class="switch">
+            <input type="checkbox" id="turn-all-off-switch">
+            <span class="slider round"></span>
+          </label>
+        </td>
+        <td style="text-align: center; padding-top: 20px;">
+          <h3>Encén-ho tot</h3>
+          <label class="switch">
+            <input type="checkbox" id="turn-all-on-switch">
+            <span class="slider round"></span>
+          </label>
+        </td>
+      </tr>
+    </table> 
+  </div>
+
+  <div class="contenedor">
+    <a href="/" id="boton_pagina_principal">Pàgina principal</a>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2025 GreenCode - Tots els drets reservats</p>
+      <p>Contacte: green.code.2025@gmail.com</p>
+      <p>Telèfon: 555-555-555</p>
+    </div>
+  </footer>
+
+  <!-- Importació del arxiu JavaScript per gestionar la interacció amb els LEDs -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Defineix l'idioma de la pàgina com a espanyol -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificació UTF-8 per suportar caràcters especials -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Permet compatibilitat amb Internet Explorer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fa que la pàgina sigui responsiva en dispositius mòbils -->
+
+    <title>Register</title> <!-- Títol de la pàgina -->
+
+    <!-- Enllaç al arxiu d'estils CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="body_centrat">
+    <h1>Register</h1>
+
+    <!-- Contenidor per a la imatge del logotip -->
+    <div class="contenedor">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    </div>
+
+    <!-- Mostra els missatges flash enviats des del servidor -->
+    {% with messages = get_flashed_messages() %}  <!-- Missatges = Missatges rebuts -->
+    {% if messages %}           <!-- Si hi ha missatges -->
+        {% for message in messages %}   <!-- Per cada missatge rebut -->
+            <p>{{ message }}</p>        <!-- Crea un paràgraf amb aquell missatge -->
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <br><br>
+
+    <!-- Formulari pel registre d'usuaris -->
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required><br> <!-- Camp d'usuari obligatori -->
+        <br>
+        <input type="password" name="password" placeholder="Password" required><br> <!-- Camp de contrasenya obligatori -->
+        <br>
+        <button class="boton" type="submit">Register</button> <!-- Botó per enviar el formulari -->
+    </form>
+
+    <!-- Enllaç per tornar a la pàgina principal -->
+    <div class="contenedor">
+        <a href="/" id="boton_pagina_principal">Pàgina principal</a>
+    </div>
+
+    <br><br><br><br><br><br>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Defineix l'idioma de la pàgina com a espanyol -->
+    <head>
+        <meta charset="UTF-8"> <!-- Codificació UTF-8 per suportar caràcters especials -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Permet compatibilitat amb Internet Explorer -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fa que la pàgina sigui responsiva en dispositius mòbils -->
+        
+        <title>GreenCode</title> <!-- Títol de la pàgina que apareix a la pestanya del navegador -->
+        
+        <!-- Enllaç al full d'estils CSS estàtic amb Flask -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        
+        <!-- Importació de la font Poppins des de Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <h1>GreenCode</h1>
+
+        <div class="contenedor">
+            <!-- Carrega una imatge des de la carpeta static amb Flask -->
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+
+        <br><br>
+
+        <p>Aquest projecte ha sigut creat per un grup que es diu GreenCode, i el seu principal objectiu és ajudar a les persones a controlar el seu consum de l'energia.</p>
+
+        <br>
+
+        <p>Per provar la nostra pàgina web, entra al enllaç de sota:</p>
+
+        <div class="contenedor">
+            <!-- Enllaç a la pàgina de login -->
+            <a href="/auth/login" class="boton">Control d'energia</a>
+        </div>
+
+        <br>
+
+        <footer>
+            <div class="footer-container">
+                <p>&copy; 2025 GreenCode - Tots els drets reservats</p>
+                <p>Contacte: green.code.2025@gmail.com</p>
+                <p>Telèfon: 555-555-555</p>
+            </div>
+        </footer>
+    </body>
+</html>
