@@ -7,5 +7,5 @@ Con estos códigos se puede apagar y encender Leds de un circuito desde una pág
 
 Este proyecto se creó para hacer un prototipo de domótica.
 
-Creditos:
+Créditos:
 Sara Oliva (yo), Biel Viñas i Joan Roca.
